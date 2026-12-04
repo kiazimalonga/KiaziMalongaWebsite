@@ -16,6 +16,13 @@ export default function PressVideoCarousel() {
       excerpt: 'Preserving Congolese musical traditions and honoring the past'
     },
     {
+      type: 'article',
+      url: 'https://rockandrollglobe.com/african/congolese-percussionists-kiazi-malonga-and-hyacinte-massamba-share-mwana-wa-banimba/',
+      title: 'Congolese Percussionists Share ‘Mwana Wa Banimba’',
+      publication: 'Rock and Roll Globe',
+      excerpt: 'Kiazi Malonga and Hyacinte Massamba collaborate on ancestral sounds and traditions'
+    },
+    {
       type: 'youtube',
       url: 'https://www.youtube.com/watch?v=riT8aFb_Vas',
       title: 'Press Video 1'
