@@ -47,8 +47,8 @@ const translations: Record<Language, Record<string, string>> = {
     'homepage.bio2': "Kiazi has performed nationally and internationally, sharing the stage with renowned artists while also leading workshops in schools, community programs, and cultural institutions. Interested in collaborating across musical genres and with global brands, he brings the spirit of Kongo into new creative spaces. Beyond the stage, Kiazi also advocates for renewable energy efforts through his nonprofit, Pelisa Energy.",
     
     // Homepage Music Highlight
-    'homepage.grammyTitle': 'CHECK OUT MY LATEST SINGLE',
-    'homepage.grammyCategory': 'Where Kongo\'s Timeless Rhythms Meet Modern Grooves',
+    'homepage.grammyTitle': 'CHECK OUT MY LATEST ALBUM',
+    'homepage.grammyCategory': 'A New Light on an Ancient Brilliance',
     'homepage.listenNow': 'Listen Now',
     
     // Homepage Press & Brand Partnerships
@@ -245,8 +245,8 @@ const translations: Record<Language, Record<string, string>> = {
     'homepage.bio2': "Kiazi s'est produit à l'échelle nationale et internationale, partageant la scène avec des artistes renommés tout en animant également des ateliers dans des écoles, des programmes communautaires et des institutions culturelles. Intéressé par la collaboration à travers les genres musicaux et avec des marques mondiales, il apporte l'esprit du Kongo dans de nouveaux espaces créatifs. Au-delà de la scène, Kiazi plaide également pour les efforts d'énergie renouvelable à travers son organisation à but non lucratif, Pelisa Energy.",
     
     // Homepage Music Highlight
-    'homepage.grammyTitle': 'DÉCOUVREZ MON DERNIER SINGLE',
-    'homepage.grammyCategory': 'Où les Rythmes Intemporels du Kongo Rencontrent les Grooves Modernes',
+    'homepage.grammyTitle': 'DÉCOUVREZ MON DERNIER ALBUM',
+    'homepage.grammyCategory': 'Une Nouvelle Lumière sur une Brillance Ancienne',
     'homepage.listenNow': 'Écoutez Maintenant',
     
     // Homepage Press & Brand Partnerships

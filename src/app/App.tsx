@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import image_4e162a35e3e63470df792be410940ec6f43974cb from '../../assets/4e162a35e3e63470df792be410940ec6f43974cb.png';
 import image_390b21ffea3fbf4cbcb20d6856411760b601fb97 from '../../assets/390b21ffea3fbf4cbcb20d6856411760b601fb97.png';
 import bilokoYaMbokaCover from '../../assets/b8a8281a39b0e4d621e5e72e8cbc4ac01034ca95.png';
-import mbanzaKongoCover from '../imports/Mbanza-Kongo.JPG';
+import kongoLemaCover from '../../assets/kongolema.png';
 import Navigation from './components/Navigation';
 import About from './components/About';
 import Music from './components/Music';
@@ -326,8 +326,8 @@ function AppContent() {
               transition={{ duration: 0.8, delay: 0.4 }}
             >
               <ImageWithFallback
-                src={mbanzaKongoCover}
-                alt="Mbanza Kongo Single Cover Art"
+                src={kongoLemaCover}
+                alt="Kongo Lema Album Cover Art"
                 className="w-full h-full object-cover rounded-2xl shadow-xl"
               />
             </motion.div>
@@ -339,12 +339,12 @@ function AppContent() {
               transition={{ duration: 0.6, delay: 0.6 }}
             >
               <h3 className="text-3xl mb-4" style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: '600' }}>
-                Mbanza Kongo
+                Kongo Lema: A collaborative project between Hyacinte Massamba & Kiazi Malonga
               </h3>
               <Button 
                 className="bg-[#FF6700] hover:bg-[#e55a00] text-white px-6 py-3 rounded-lg transition-all duration-200"
                 style={{ fontFamily: 'Montserrat, sans-serif' }}
-                onClick={() => window.open('https://youtu.be/B6RdwZqCD5Q?is=nFDBT1qrHwNBSkhD', '_blank', 'noopener,noreferrer')}
+                onClick={() => window.open('https://ffm.to/kongo-lema', '_blank', 'noopener,noreferrer')}
               >
                 {t('homepage.listenNow')}
               </Button>

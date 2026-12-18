@@ -1,4 +1,5 @@
 import image_dfcf8cdcd171b52f6ab8301140b7c8ecb363f14f from '../../../assets/dfcf8cdcd171b52f6ab8301140b7c8ecb363f14f.png';
+import kongoLemaCover from '../../../assets/kongolema.png';
 import mbanzaKongoCover from '../../imports/Mbanza-Kongo.JPG';
 import viensAuDosCover from '../../imports/5F60F3E9-0D1D-4C7D-BF4B-90EA0A01B16C-1.PNG';
 import { motion } from 'motion/react';
@@ -58,6 +59,30 @@ export default function Music() {
           </motion.h2>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 max-w-6xl mx-auto">
+            {/* Kongo Lema */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              whileHover={{ scale: 1.05, transition: { duration: 0.1 } }}
+            >
+              <a 
+                href="https://ffm.to/kongo-lema"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block cursor-pointer"
+              >
+                <div className="relative group">
+                  <ImageWithFallback
+                    src={kongoLemaCover}
+                    alt="Kongo Lema Album Cover"
+                    className="w-full aspect-square object-cover rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-100"
+                  />
+                </div>
+              </a>
+            </motion.div>
+
             {/* Mbanza Kongo */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
