@@ -153,11 +153,7 @@ export default function EmbraceKongo() {
             >
               {t('embraceKongo.ctaDescription')}
             </p>
-            <Button
-              asChild
-              className="bg-[#FF6700] hover:bg-[#e55a00] text-white font-semibold px-8 py-4 h-auto rounded-lg text-lg transition-all duration-200 transform hover:scale-105"
-              style={{ fontFamily: 'Montserrat, sans-serif' }}
-            >
+            <Button asChild variant="brand" size="cta">
               <a
                 href="https://www.embracekongo.com"
                 target="_blank"

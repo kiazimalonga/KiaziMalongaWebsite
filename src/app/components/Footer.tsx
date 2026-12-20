@@ -16,7 +16,7 @@ export default function Footer() {
   
   return (
     <motion.footer 
-      className="bg-[#FF6700] text-white py-16"
+      className="bg-[#FF6700] text-white py-16 overflow-x-clip"
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
@@ -117,8 +117,9 @@ export default function Footer() {
               {t('footer.connectText')}
             </p>
             <Button
-              className="bg-white text-[#FF6700] hover:bg-gray-100 px-6 py-3 rounded-lg transition-all duration-200 mb-8"
-              style={{ fontFamily: 'Montserrat, sans-serif' }}
+              variant="brandWhite"
+              size="cta"
+              className="mb-8"
               onClick={() => navigateTo('/contact')}
             >
               {t('footer.contactButton')}
@@ -157,15 +158,15 @@ export default function Footer() {
                   <div style={{ position: 'absolute', left: '-5000px' }} aria-hidden="true">
                     <input type="text" name="b_1716d81d50a706238e82e6cf4_e8115a7de5" tabIndex={-1} defaultValue="" />
                   </div>
-                  <button 
-                    type="submit" 
-                    name="subscribe" 
-                    id="mc-embedded-subscribe" 
-                    className="bg-white text-[#FF6700] hover:bg-gray-100 px-6 py-3 rounded-lg transition-all duration-200"
-                    style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: '500' }}
+                  <Button
+                    type="submit"
+                    name="subscribe"
+                    id="mc-embedded-subscribe"
+                    variant="brandWhite"
+                    size="cta"
                   >
                     {t('footer.subscribe')}
-                  </button>
+                  </Button>
                 </div>
               </form>
             </div>

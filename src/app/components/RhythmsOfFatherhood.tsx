@@ -135,7 +135,7 @@ export default function RhythmsOfFatherhood() {
                   }
                 ].map((image, index) => (
                   <CarouselItem key={index}>
-                    <div className="cursor-pointer">
+                    <div>
                       <ImageWithFallback
                         src={image.src}
                         alt={image.alt}
@@ -229,9 +229,10 @@ export default function RhythmsOfFatherhood() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.6 }}
           >
-            <Button 
-              className="bg-[#FF6700] hover:bg-[#e55a00] text-white px-12 py-6 rounded-lg text-xl transition-all duration-200 transform hover:scale-105 shadow-lg"
-              style={{ fontFamily: 'Montserrat, sans-serif' }}
+            <Button
+              variant="brand"
+              size="cta"
+              className="shadow-lg"
               onClick={() => window.open('https://www.paypal.com/ncp/payment/RX5GBQWNLYF7N', '_blank')}
             >
               {t('fatherhood.donateButton')}
@@ -298,12 +299,12 @@ export default function RhythmsOfFatherhood() {
                 >
                   {t('fatherhood.followText')}
                 </p>
-                <Button 
-                  className="bg-white hover:bg-gray-100 text-[#FF6700] px-8 py-4 rounded-lg text-lg transition-all duration-200 transform hover:scale-105"
-                  style={{ fontFamily: 'Montserrat, sans-serif' }}
+                <Button
+                  variant="brandWhite"
+                  size="cta"
                   onClick={() => window.open('https://www.instagram.com/the_rhythms_of_fatherhood_/', '_blank')}
                 >
-                  <Instagram className="w-5 h-5 mr-2" />
+                  <Instagram />
                   {t('fatherhood.followButton')}
                 </Button>
               </motion.div>

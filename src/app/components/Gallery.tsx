@@ -227,7 +227,7 @@ export default function Gallery() {
               <CarouselContent>
                 {carousel1Images.map((image, index) => (
                   <CarouselItem key={index}>
-                    <div className="cursor-pointer">
+                    <div>
                       <ImageWithFallback
                         src={image.src}
                         alt={image.alt}
@@ -261,22 +261,28 @@ export default function Gallery() {
             {galleryImages.slice(0, 3).map((image, index) => (
               <motion.div
                 key={index}
-                className="relative overflow-hidden rounded-2xl group aspect-square cursor-pointer"
+                className="relative overflow-hidden rounded-2xl group aspect-square"
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                onClick={() => openLightbox(index)}
               >
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-                {/* Hover overlay with zoom icon */}
-                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <ZoomIn className="w-12 h-12 text-white" />
-                </div>
+                <button
+                  type="button"
+                  onClick={() => openLightbox(index)}
+                  aria-label={`View ${image.alt} in lightbox`}
+                  className="w-full h-full block cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF6700]"
+                >
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  {/* Hover overlay with zoom icon */}
+                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <ZoomIn className="w-12 h-12 text-white" />
+                  </div>
+                </button>
               </motion.div>
             ))}
           </div>
@@ -302,7 +308,7 @@ export default function Gallery() {
               <CarouselContent>
                 {carousel2Images.map((image, index) => (
                   <CarouselItem key={index}>
-                    <div className="cursor-pointer">
+                    <div>
                       <ImageWithFallback
                         src={image.src}
                         alt={image.alt}
@@ -336,22 +342,28 @@ export default function Gallery() {
             {galleryImages.slice(3, 6).map((image, index) => (
               <motion.div
                 key={index + 3}
-                className="relative overflow-hidden rounded-2xl group aspect-square cursor-pointer"
+                className="relative overflow-hidden rounded-2xl group aspect-square"
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                onClick={() => openLightbox(index + 3)}
               >
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-                {/* Hover overlay with zoom icon */}
-                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <ZoomIn className="w-12 h-12 text-white" />
-                </div>
+                <button
+                  type="button"
+                  onClick={() => openLightbox(index + 3)}
+                  aria-label={`View ${image.alt} in lightbox`}
+                  className="w-full h-full block cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF6700]"
+                >
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  {/* Hover overlay with zoom icon */}
+                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <ZoomIn className="w-12 h-12 text-white" />
+                  </div>
+                </button>
               </motion.div>
             ))}
           </div>
@@ -377,7 +389,7 @@ export default function Gallery() {
               <CarouselContent>
                 {carousel3Images.map((image, index) => (
                   <CarouselItem key={index}>
-                    <div className="cursor-pointer">
+                    <div>
                       <ImageWithFallback
                         src={image.src}
                         alt={image.alt}

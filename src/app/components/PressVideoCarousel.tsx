@@ -1,205 +1,234 @@
-import { motion, useMotionValue, useAnimationControls } from 'motion/react';
-import { useState, useEffect } from 'react';
+import { useRef, useEffect, useCallback } from 'react';
 import { ExternalLink } from 'lucide-react';
+import { MASONRY_COLUMNS } from '../data/pressItems';
+
+function getEmbedUrl(url: string) {
+  const videoId = url.split('watch?v=')[1]?.split('&')[0];
+  return `https://www.youtube.com/embed/${videoId}`;
+}
 
 export default function PressVideoCarousel() {
-  const [isHovered, setIsHovered] = useState(false);
-  const controls = useAnimationControls();
-  const x = useMotionValue(0);
-  
-  const pressItems = [
-    {
-      type: 'article',
-      url: 'https://earmilk.com/2026/10/23/kiazi-malonga-on-kongo-lema-preserving-congolese-musical-traditions-and-honoring-the-past-interview/',
-      title: "Kiazi Malonga on 'Kongo Lema'",
-      publication: 'EARMILK',
-      excerpt: 'Preserving Congolese musical traditions and honoring the past'
-    },
-    {
-      type: 'article',
-      url: 'https://rockandrollglobe.com/african/congolese-percussionists-kiazi-malonga-and-hyacinte-massamba-share-mwana-wa-banimba/',
-      title: 'Congolese Percussionists Share ‘Mwana Wa Banimba’',
-      publication: 'Rock and Roll Globe',
-      excerpt: 'Kiazi Malonga and Hyacinte Massamba collaborate on ancestral sounds and traditions'
-    },
-    {
-      type: 'youtube',
-      url: 'https://www.youtube.com/watch?v=riT8aFb_Vas',
-      title: 'Press Video 1'
-    },
-    {
-      type: 'article',
-      url: 'https://www.kqed.org/arts/13971034/kiazi-malonga-fatherhood-oakland',
-      title: 'Kiazi Malonga Fatherhood Oakland',
-      publication: 'KQED Arts',
-      excerpt: 'Exploring fatherhood and community through rhythm and tradition'
-    },
-    {
-      type: 'youtube',
-      url: 'https://www.youtube.com/watch?v=OCf4RRn2GjA',
-      title: 'Press Video 2'
-    },
-    {
-      type: 'article',
-      url: 'https://www.kqed.org/news/11978844/kiazi-malonga-pelisa-kongo',
-      title: 'Kiazi Malonga Pelisa Kongo',
-      publication: 'KQED News',
-      excerpt: 'Cultural preservation and renewable energy advocacy'
-    },
-    {
-      type: 'youtube',
-      url: 'https://www.youtube.com/watch?v=2CL-nMWcZS4',
-      title: 'Press Video 3'
-    },
-    {
-      type: 'article',
-      url: 'https://www.sfweekly.com/music/kiazi-malonga-keeps-tradition-alive/article_62c46670-2bde-5057-89e3-3953fbcf441f.html',
-      title: 'Kiazi Malonga Keeps Tradition Alive',
-      publication: 'SF Weekly',
-      excerpt: 'Master drummer preserves Central African musical heritage'
-    },
-    {
-      type: 'youtube',
-      url: 'https://www.youtube.com/watch?v=hHTInVl5H1s',
-      title: 'Press Video 4'
-    },
-    {
-      type: 'article',
-      url: 'https://www.thehypemagazine.com/2021/02/27/kiazi-malonga-captures-the-unique-sounds-of-the-congo-with-debut-album/',
-      title: 'Kiazi Malonga Captures Congo Sounds',
-      publication: 'The Hype Magazine',
-      excerpt: 'Debut album showcases unique Congolese musical traditions'
-    },
-    {
-      type: 'article',
-      url: 'https://datebook.sfchronicle.com/music/redtone-records-palo-alto-18666010/amp',
-      title: 'Redtone Records Palo Alto',
-      publication: 'SF Chronicle',
-      excerpt: 'Local label champions African musical traditions'
-    },
-    {
-      type: 'article',
-      url: 'https://eastbayexpress.com/kiazi-malonga-shares-music-of-the-congo/',
-      title: 'Kiazi Malonga Shares Music of the Congo',
-      publication: 'East Bay Express',
-      excerpt: 'Bringing authentic Congolese rhythms to Bay Area audiences'
+  const trackRef = useRef<HTMLDivElement>(null);
+  const middleSetRef = useRef<HTMLDivElement>(null);
+  const trailingSetRef = useRef<HTMLDivElement>(null);
+  const cycleWidthRef = useRef<number>(0);
+  const isWrappingRef = useRef<boolean>(false);
+
+  // Drag-to-scroll state for desktop mouse users
+  const dragStateRef = useRef<{
+    isDown: boolean;
+    startX: number;
+    startScrollLeft: number;
+    hasMoved: boolean;
+  }>({
+    isDown: false,
+    startX: 0,
+    startScrollLeft: 0,
+    hasMoved: false
+  });
+
+  const measureAndCenter = useCallback(() => {
+    const track = trackRef.current;
+    const middleSet = middleSetRef.current;
+    const trailingSet = trailingSetRef.current;
+    if (!track || !middleSet || !trailingSet) return;
+
+    const cycleWidth = trailingSet.offsetLeft - middleSet.offsetLeft;
+    if (cycleWidth <= 0) return;
+
+    const prevCycle = cycleWidthRef.current;
+    cycleWidthRef.current = cycleWidth;
+
+    // On initial mount, start slightly before the middle set so cards visibly bleed off both edges
+    if (prevCycle === 0) {
+      track.scrollLeft = Math.max(0, middleSet.offsetLeft - 56);
     }
-  ];
-
-  const getEmbedUrl = (url: string) => {
-    const videoId = url.split('watch?v=')[1]?.split('&')[0];
-    return `https://www.youtube.com/embed/${videoId}`;
-  };
-
-  // Double the array to create seamless loop
-  const doubleItems = [...pressItems, ...pressItems];
-  // Fixed item width calculation based on largest responsive size + gap
-  const itemWidth = 492; // 480px + 12px gap on each side (largest size)
+  }, []);
 
   useEffect(() => {
-    if (!isHovered) {
-      // Get current position and calculate remaining distance
-      const currentX = x.get();
-      const targetX = -(pressItems.length * itemWidth);
-      const totalDistance = pressItems.length * itemWidth;
-      const distanceRemaining = Math.abs(targetX - currentX);
-      const fullCycleDuration = 60; // Slower for more items
-      const remainingDuration = (distanceRemaining / totalDistance) * fullCycleDuration;
-      
-      controls.start({
-        x: targetX,
-        transition: {
-          duration: remainingDuration,
-          ease: "linear",
-          repeat: Infinity,
-          repeatType: "loop",
-          repeatDelay: 0
-        }
+    measureAndCenter();
+
+    const track = trackRef.current;
+    if (!track || typeof ResizeObserver === 'undefined') return;
+
+    const observer = new ResizeObserver(() => {
+      measureAndCenter();
+    });
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, [measureAndCenter]);
+
+  const handleScroll = useCallback(() => {
+    if (isWrappingRef.current) return;
+    const track = trackRef.current;
+    const cycleWidth = cycleWidthRef.current;
+    if (!track || cycleWidth <= 0) return;
+
+    const lowThreshold = cycleWidth * 0.25;
+    const highThreshold = cycleWidth * 1.95;
+
+    if (track.scrollLeft < lowThreshold) {
+      isWrappingRef.current = true;
+      track.scrollLeft += cycleWidth;
+      requestAnimationFrame(() => {
+        isWrappingRef.current = false;
       });
-    } else {
-      // Pause the animation at current position
-      controls.stop();
+    } else if (track.scrollLeft > highThreshold) {
+      isWrappingRef.current = true;
+      track.scrollLeft -= cycleWidth;
+      requestAnimationFrame(() => {
+        isWrappingRef.current = false;
+      });
     }
-  }, [isHovered, controls, x, pressItems.length, itemWidth]);
+  }, []);
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    const track = trackRef.current;
+    if (!track || e.button !== 0) return;
+
+    dragStateRef.current = {
+      isDown: true,
+      startX: e.pageX,
+      startScrollLeft: track.scrollLeft,
+      hasMoved: false
+    };
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const track = trackRef.current;
+    const drag = dragStateRef.current;
+    if (!track || !drag.isDown) return;
+
+    const delta = e.pageX - drag.startX;
+    if (Math.abs(delta) > 6) {
+      drag.hasMoved = true;
+    }
+    if (drag.hasMoved) {
+      e.preventDefault();
+      track.scrollLeft = drag.startScrollLeft - delta;
+    }
+  };
+
+  const handleMouseUpOrLeave = () => {
+    dragStateRef.current.isDown = false;
+    // Reset hasMoved after click event fires
+    setTimeout(() => {
+      dragStateRef.current.hasMoved = false;
+    }, 0);
+  };
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (dragStateRef.current.hasMoved) {
+      e.preventDefault();
+    }
+  };
+
+  const renderSet = (
+    setKey: string,
+    isClone: boolean,
+    setRef?: React.RefObject<HTMLDivElement | null>
+  ) => (
+    <div
+      key={setKey}
+      ref={setRef}
+      aria-hidden={isClone || undefined}
+      className="flex flex-row items-center md:items-stretch gap-4 md:gap-5 flex-shrink-0"
+    >
+      {MASONRY_COLUMNS.map((column) => (
+        <div
+          key={`${setKey}-${column.id}`}
+          className={`flex flex-row md:flex-col items-center md:items-stretch gap-4 md:gap-5 flex-shrink-0 md:h-[460px] lg:h-[490px] ${column.desktopWidthClass}`}
+        >
+          {column.slots.map((slot, slotIndex) => {
+            const { item, desktopFlexClass, mobileSizeClass } = slot;
+            const itemKey = `${setKey}-${column.id}-${slotIndex}`;
+
+            return (
+              <div
+                key={itemKey}
+                className={`flex-shrink-0 md:w-full md:max-w-none md:h-auto md:aspect-auto ${mobileSizeClass} ${desktopFlexClass} min-h-0`}
+              >
+                {item.type === 'youtube' ? (
+                  <div className="w-full h-full rounded-2xl overflow-hidden shadow-[0_12px_32px_-8px_rgba(100,32,0,0.32)] bg-black/90">
+                    <iframe
+                      src={getEmbedUrl(item.url)}
+                      title={item.title}
+                      loading="lazy"
+                      tabIndex={isClone ? -1 : undefined}
+                      className="w-full h-full border-0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
+                ) : (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={isClone ? -1 : undefined}
+                    onClick={handleLinkClick}
+                    draggable={false}
+                    className="w-full h-full flex flex-col rounded-2xl bg-white hover:bg-[#FFFBF6] p-5 lg:p-6 shadow-[0_10px_30px_-8px_rgba(120,40,0,0.24)] hover:shadow-[0_18px_40px_-10px_rgba(120,40,0,0.36)] hover:-translate-y-1 transition-all duration-300 ease-out group cursor-pointer select-none overflow-hidden focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#FF6700]"
+                  >
+                    {/* Publication header */}
+                    <div className="flex items-center justify-between gap-3 pb-3 border-b border-orange-100 flex-shrink-0">
+                      <span
+                        className="text-[#C84B00] text-xs sm:text-sm tracking-wide uppercase truncate"
+                        style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700 }}
+                      >
+                        {item.publication}
+                      </span>
+                      <ExternalLink
+                        aria-hidden="true"
+                        className="w-4 h-4 flex-shrink-0 text-gray-400 group-hover:text-[#C84B00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200"
+                      />
+                    </div>
+
+                    {/* Article headline */}
+                    <div className="flex-1 flex items-center pt-3 min-h-0 overflow-hidden">
+                      <h3
+                        className="text-gray-900 text-base lg:text-lg leading-snug"
+                        style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 600 }}
+                      >
+                        {item.title}
+                      </h3>
+                    </div>
+                  </a>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
 
   return (
-    <div className="w-full overflow-visible">
-      {/* Container with mobile-optimized padding */}
-      <div className="relative py-8 px-6 sm:py-12 sm:px-8 md:py-16 md:px-12">
-        {/* Gradient fade edges - mobile-optimized sizing */}
-        <div className="absolute left-0 top-0 w-16 sm:w-24 md:w-32 h-full bg-gradient-to-r from-[#FF6700] via-[#FF6700] to-transparent z-10 pointer-events-none"></div>
-        <div className="absolute right-0 top-0 w-16 sm:w-24 md:w-32 h-full bg-gradient-to-l from-[#FFD200] via-[#FFD200] to-transparent z-10 pointer-events-none"></div>
-        
-        {/* Scrolling container */}
-        <div 
-          className="group"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
-          {/* Horizontally scrolling container with no vertical overflow constraint */}
-          <div className="overflow-x-hidden overflow-y-visible">
-            <motion.div
-              className="flex space-x-6 sm:space-x-8 md:space-x-12"
-              style={{ x }}
-              animate={controls}
-              initial={{ x: 0 }}
-            >
-              {doubleItems.map((item, index) => (
-                <div
-                  key={`${item.url}-${index}`}
-                  className="w-[200px] h-[113px] sm:w-[280px] sm:h-[158px] md:w-[360px] md:h-[203px] lg:w-[480px] lg:h-[270px] flex-shrink-0"
-                >
-                  {/* Media container */}
-                  <div className="w-full h-full rounded-xl overflow-hidden shadow-2xl bg-black/10 backdrop-blur-sm border border-white/20">
-                    {item.type === 'youtube' ? (
-                      <iframe
-                        src={getEmbedUrl(item.url)}
-                        title={item.title}
-                        className="w-full h-full"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                      />
-                    ) : (
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full h-full flex flex-col bg-gradient-to-br from-white to-gray-50 hover:from-gray-50 hover:to-gray-100 transition-all duration-300 group cursor-pointer"
-                      >
-                        {/* Article header */}
-                        <div className="flex-shrink-0 p-3 sm:p-4 md:p-5 lg:p-6 border-b border-gray-200">
-                          <div className="flex items-center justify-between">
-                            <div className="text-[#FF6700] text-xs sm:text-sm md:text-base lg:text-lg" style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: '600' }}>
-                              {item.publication}
-                            </div>
-                            <ExternalLink className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 lg:w-6 lg:h-6 text-gray-400 group-hover:text-[#FF6700] transition-colors duration-200" />
-                          </div>
-                        </div>
-                        
-                        {/* Article content */}
-                        <div className="flex-1 p-3 sm:p-4 md:p-5 lg:p-6 flex flex-col justify-center">
-                          <h3 className="text-gray-800 text-xs sm:text-sm md:text-base lg:text-lg mb-2 sm:mb-3 md:mb-4 lg:mb-4 leading-tight" style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: '600' }}>
-                            {item.title}
-                          </h3>
-                          <p className="text-gray-600 text-xs sm:text-sm md:text-sm lg:text-base leading-relaxed" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                            {item.excerpt}
-                          </p>
-                        </div>
-                        
-                        {/* Read more indicator */}
-                        <div className="flex-shrink-0 px-3 pb-3 sm:px-4 sm:pb-4 md:px-5 md:pb-5 lg:px-6 lg:pb-6">
-                          <div className="text-[#FF6700] text-xs sm:text-sm md:text-sm lg:text-base group-hover:text-[#e55a00] transition-colors duration-200" style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: '500' }}>
-                            Read Article →
-                          </div>
-                        </div>
-                      </a>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
+    <div
+      className="w-full"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Press appearances and reviews"
+    >
+      {/* Full-bleed horizontal scrolling masonry track */}
+      <div
+        ref={trackRef}
+        tabIndex={0}
+        aria-label="Press appearances, scroll horizontally"
+        onScroll={handleScroll}
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={handleMouseUpOrLeave}
+        onMouseLeave={handleMouseUpOrLeave}
+        className="press-masonry-track flex flex-row gap-4 md:gap-5 overflow-x-auto py-8 sm:py-10 cursor-grab active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[-4px]"
+        style={{
+          overscrollBehaviorX: 'contain',
+          touchAction: 'pan-x pan-y'
+        }}
+      >
+        {renderSet('clone-leading', true)}
+        {renderSet('primary', false, middleSetRef)}
+        {renderSet('clone-trailing', true, trailingSetRef)}
       </div>
     </div>
   );

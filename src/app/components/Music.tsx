@@ -281,15 +281,15 @@ export default function Music() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.4 }}
           >
-            <a 
-              href="https://linktr.ee/KiaziMalonga"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-white hover:bg-gray-100 text-[#FF6700] px-8 py-4 rounded-lg text-xl transition-all duration-200 transform hover:scale-105 inline-block"
-              style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: '600' }}
-            >
-{t('music.listenNow')}
-            </a>
+            <Button asChild variant="brandWhite" size="cta">
+              <a
+                href="https://linktr.ee/KiaziMalonga"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('music.listenNow')}
+              </a>
+            </Button>
           </motion.div>
         </div>
       </motion.section>

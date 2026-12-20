@@ -207,9 +207,9 @@ export default function DrumClasses() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.4 }}
           >
-            <Button 
-              className="bg-[#FF6700] hover:bg-[#e55a00] text-white px-8 py-6 rounded-lg text-lg transition-all duration-200 transform hover:scale-105"
-              style={{ fontFamily: 'Montserrat, sans-serif' }}
+            <Button
+              variant="brand"
+              size="cta"
               onClick={() => {
                 window.history.pushState({}, '', '/contact');
                 window.dispatchEvent(new PopStateEvent('popstate'));

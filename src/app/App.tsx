@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import heroMontageVideo from '../../assets/kiazi-montage-hero.mp4';
+import heroMontagePoster from '../../assets/kiazi-montage-poster.jpg';
 import image_4e162a35e3e63470df792be410940ec6f43974cb from '../../assets/4e162a35e3e63470df792be410940ec6f43974cb.png';
 import image_390b21ffea3fbf4cbcb20d6856411760b601fb97 from '../../assets/390b21ffea3fbf4cbcb20d6856411760b601fb97.png';
 import bilokoYaMbokaCover from '../../assets/b8a8281a39b0e4d621e5e72e8cbc4ac01034ca95.png';
@@ -153,7 +155,7 @@ function AppContent() {
 
   // Otherwise show the homepage
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white overflow-x-clip">
       <Navigation />
 
       {/* Hero Section */}
@@ -161,29 +163,26 @@ function AppContent() {
         {/* Background video */}
         <video
           className="absolute inset-0 w-full h-full object-cover"
+          src={heroMontageVideo}
+          poster={heroMontagePoster}
+          width={1280}
+          height={720}
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
-          onLoadedData={() => console.log('Video loaded successfully')}
+          aria-hidden="true"
           onError={(e) => {
-            console.error('Video loading error:', e);
-            // Fallback to a solid background if video fails
             const videoElement = e.target as HTMLVideoElement;
-            if (videoElement.parentElement) {
-              videoElement.parentElement.style.backgroundColor = '#FF6700';
-              videoElement.style.display = 'none';
-            }
+            videoElement.style.display = 'none';
           }}
-          onCanPlay={() => console.log('Video can play')}
         >
-          <source src="https://res.cloudinary.com/dfy8qucpv/video/upload/v1758671330/landingvideo_pakyiq.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         
-        {/* Light overlay for text readability */}
-        <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
+        {/* Overlay for text readability */}
+        <div className="absolute inset-0 bg-black/30 pointer-events-none"></div>
         
         {/* Hero content */}
         <div className="relative z-10 flex items-center justify-center h-full text-center text-white px-4">
@@ -233,9 +232,9 @@ function AppContent() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.4 }}
           >
-            <Button 
-              className="bg-[#FF6700] hover:bg-[#e55a00] text-white px-8 py-6 rounded-lg text-lg transition-all duration-200 transform hover:scale-105"
-              style={{ fontFamily: 'Montserrat, sans-serif' }}
+            <Button
+              variant="brand"
+              size="cta"
               onClick={() => {
                 window.history.pushState({}, '', '/contact');
                 window.dispatchEvent(new PopStateEvent('popstate'));
@@ -249,7 +248,7 @@ function AppContent() {
 
       {/* Short Bio Section */}
       <motion.section 
-        className="py-20 bg-gradient-to-r from-[#FF6700] to-[#FFD200]"
+        className="py-20 bg-gradient-to-r from-[#FF6700] to-[#FFD200] overflow-x-clip"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, margin: "-50px" }}
@@ -341,9 +340,9 @@ function AppContent() {
               <h3 className="text-3xl mb-4" style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: '600' }}>
                 Kongo Lema: A collaborative project between Hyacinte Massamba & Kiazi Malonga
               </h3>
-              <Button 
-                className="bg-[#FF6700] hover:bg-[#e55a00] text-white px-6 py-3 rounded-lg transition-all duration-200"
-                style={{ fontFamily: 'Montserrat, sans-serif' }}
+              <Button
+                variant="brand"
+                size="cta"
                 onClick={() => window.open('https://ffm.to/kongo-lema', '_blank', 'noopener,noreferrer')}
               >
                 {t('homepage.listenNow')}

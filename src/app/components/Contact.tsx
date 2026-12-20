@@ -106,14 +106,15 @@ export default function Contact() {
                 </div>
                 
                 {/* Email CTA Button */}
-                <a
-                  href="mailto:malongakiazi@gmail.com"
-                  className="w-full bg-black hover:bg-gray-800 text-white py-4 px-6 rounded-lg text-lg mb-8 transition-all duration-200 flex items-center justify-center no-underline"
-                  style={{ fontFamily: 'Montserrat, sans-serif' }}
-                >
-                  <Mail className="w-5 h-5 mr-2" />
-                  {t('contact.email.button')}
-                </a>
+                <Button asChild variant="brandDark" size="cta" className="w-full mb-8">
+                  <a
+                    href="mailto:malongakiazi@gmail.com"
+                    className="no-underline"
+                  >
+                    <Mail />
+                    {t('contact.email.button')}
+                  </a>
+                </Button>
 
                 {/* Social Links */}
                 <div>

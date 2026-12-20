@@ -319,9 +319,9 @@ export default function PelisaArtsEnergy() {
             >
               {t('pelisa.cta.description')}
             </p>
-            <Button 
-              className="bg-[#FF6700] hover:bg-[#e55a00] text-white px-8 py-4 rounded-lg text-lg transition-all duration-200 transform hover:scale-105"
-              style={{ fontFamily: 'Montserrat, sans-serif' }}
+            <Button
+              variant="brand"
+              size="cta"
               onClick={() => window.open('https://www.paypal.com/ncp/payment/Z54Y7LSE9H5AA', '_blank')}
             >
               {t('pelisa.cta.button')}
