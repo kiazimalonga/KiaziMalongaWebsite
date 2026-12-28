@@ -1,22 +1,23 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import heroMontageVideo from '../../assets/kiazi-montage-hero.mp4';
 import heroMontagePoster from '../../assets/kiazi-montage-poster.jpg';
-import image_4e162a35e3e63470df792be410940ec6f43974cb from '../../assets/4e162a35e3e63470df792be410940ec6f43974cb.png';
-import image_390b21ffea3fbf4cbcb20d6856411760b601fb97 from '../../assets/390b21ffea3fbf4cbcb20d6856411760b601fb97.png';
-import bilokoYaMbokaCover from '../../assets/b8a8281a39b0e4d621e5e72e8cbc4ac01034ca95.png';
-import kongoLemaCover from '../../assets/kongolema.png';
+import image_4e162a35e3e63470df792be410940ec6f43974cb from '../../assets/4e162a35e3e63470df792be410940ec6f43974cb.jpg';
+import image_390b21ffea3fbf4cbcb20d6856411760b601fb97 from '../../assets/390b21ffea3fbf4cbcb20d6856411760b601fb97.jpg';
+import bilokoYaMbokaCover from '../../assets/b8a8281a39b0e4d621e5e72e8cbc4ac01034ca95.jpg';
+import kongoLemaCover from '../../assets/kongolema.jpg';
 import Navigation from './components/Navigation';
-import About from './components/About';
-import Music from './components/Music';
-import Gallery from './components/Gallery';
-import DrumClasses from './components/DrumClasses';
-import RhythmsOfFatherhood from './components/RhythmsOfFatherhood';
-import PelisaArtsEnergy from './components/PelisaArtsEnergy';
-import EmbraceKongo from './components/EmbraceKongo';
-import Contact from './components/Contact';
 import PressVideoCarousel from './components/PressVideoCarousel';
 import BrandPartnerships from './components/BrandPartnerships';
 import Footer from './components/Footer';
+
+const About = lazy(() => import('./components/About'));
+const Music = lazy(() => import('./components/Music'));
+const Gallery = lazy(() => import('./components/Gallery'));
+const DrumClasses = lazy(() => import('./components/DrumClasses'));
+const RhythmsOfFatherhood = lazy(() => import('./components/RhythmsOfFatherhood'));
+const PelisaArtsEnergy = lazy(() => import('./components/PelisaArtsEnergy'));
+const EmbraceKongo = lazy(() => import('./components/EmbraceKongo'));
+const Contact = lazy(() => import('./components/Contact'));
 import { Button } from './components/ui/button';
 import { Input } from './components/ui/input';
 import { Checkbox } from './components/ui/checkbox';
@@ -78,7 +79,9 @@ function AppContent() {
     return (
       <div className="min-h-screen bg-white">
         <Navigation />
-        <About />
+        <Suspense fallback={<div className="min-h-screen bg-white" />}>
+          <About />
+        </Suspense>
       </div>
     );
   }
@@ -88,7 +91,9 @@ function AppContent() {
     return (
       <div className="min-h-screen bg-white">
         <Navigation />
-        <Music />
+        <Suspense fallback={<div className="min-h-screen bg-white" />}>
+          <Music />
+        </Suspense>
       </div>
     );
   }
@@ -98,7 +103,9 @@ function AppContent() {
     return (
       <div className="min-h-screen bg-white">
         <Navigation />
-        <Gallery />
+        <Suspense fallback={<div className="min-h-screen bg-white" />}>
+          <Gallery />
+        </Suspense>
       </div>
     );
   }
@@ -108,7 +115,9 @@ function AppContent() {
     return (
       <div className="min-h-screen bg-white">
         <Navigation />
-        <DrumClasses />
+        <Suspense fallback={<div className="min-h-screen bg-white" />}>
+          <DrumClasses />
+        </Suspense>
       </div>
     );
   }
@@ -118,7 +127,9 @@ function AppContent() {
     return (
       <div className="min-h-screen bg-white">
         <Navigation />
-        <RhythmsOfFatherhood />
+        <Suspense fallback={<div className="min-h-screen bg-white" />}>
+          <RhythmsOfFatherhood />
+        </Suspense>
       </div>
     );
   }
@@ -128,7 +139,9 @@ function AppContent() {
     return (
       <div className="min-h-screen bg-white">
         <Navigation />
-        <PelisaArtsEnergy />
+        <Suspense fallback={<div className="min-h-screen bg-white" />}>
+          <PelisaArtsEnergy />
+        </Suspense>
       </div>
     );
   }
@@ -138,7 +151,9 @@ function AppContent() {
     return (
       <div className="min-h-screen bg-white">
         <Navigation />
-        <EmbraceKongo />
+        <Suspense fallback={<div className="min-h-screen bg-white" />}>
+          <EmbraceKongo />
+        </Suspense>
       </div>
     );
   }
@@ -148,7 +163,9 @@ function AppContent() {
     return (
       <div className="min-h-screen bg-white">
         <Navigation />
-        <Contact />
+        <Suspense fallback={<div className="min-h-screen bg-white" />}>
+          <Contact />
+        </Suspense>
       </div>
     );
   }

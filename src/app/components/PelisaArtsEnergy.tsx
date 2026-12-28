@@ -1,9 +1,9 @@
-import image_248441da47d7ab5a1e27825e7e3754260fd274dd from '../../../assets/248441da47d7ab5a1e27825e7e3754260fd274dd.png';
-import image_793616e1c9acece3bd33f4d4bc79dd591b450a95 from '../../../assets/793616e1c9acece3bd33f4d4bc79dd591b450a95.png';
-import image_91e0c2216518cd343e4cc36e602792576f48f6a4 from '../../../assets/91e0c2216518cd343e4cc36e602792576f48f6a4.png';
-import image_180c33a7cd87c35846e03061a3489f5a6f97a036 from '../../../assets/180c33a7cd87c35846e03061a3489f5a6f97a036.png';
-import image_20747eb03d881e991eda25ec195e619b65e3d0ec from '../../../assets/20747eb03d881e991eda25ec195e619b65e3d0ec.png';
-import image_87ae1ad3e3e6cecaf8279947d9ba941fdc7d966b from '../../../assets/87ae1ad3e3e6cecaf8279947d9ba941fdc7d966b.png';
+import image_248441da47d7ab5a1e27825e7e3754260fd274dd from '../../../assets/248441da47d7ab5a1e27825e7e3754260fd274dd.jpg';
+import image_793616e1c9acece3bd33f4d4bc79dd591b450a95 from '../../../assets/793616e1c9acece3bd33f4d4bc79dd591b450a95.jpg';
+import image_91e0c2216518cd343e4cc36e602792576f48f6a4 from '../../../assets/91e0c2216518cd343e4cc36e602792576f48f6a4.jpg';
+import image_180c33a7cd87c35846e03061a3489f5a6f97a036 from '../../../assets/180c33a7cd87c35846e03061a3489f5a6f97a036.jpg';
+import image_20747eb03d881e991eda25ec195e619b65e3d0ec from '../../../assets/20747eb03d881e991eda25ec195e619b65e3d0ec.jpg';
+import image_87ae1ad3e3e6cecaf8279947d9ba941fdc7d966b from '../../../assets/87ae1ad3e3e6cecaf8279947d9ba941fdc7d966b.jpg';
 import { motion } from 'motion/react';
 import { Button } from './ui/button';
 import { ImageWithFallback } from './figma/ImageWithFallback';

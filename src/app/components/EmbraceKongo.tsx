@@ -72,6 +72,7 @@ export default function EmbraceKongo() {
                 muted
                 loop
                 playsInline
+                preload="metadata"
                 aria-label="Embrace Kongo cultural immersion video"
                 className="w-full h-auto rounded-2xl shadow-lg block"
               />

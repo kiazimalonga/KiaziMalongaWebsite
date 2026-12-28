@@ -1,6 +1,6 @@
-import image_032ef425dd17dd4d50509d609ae39772d54f5f30 from '../../../assets/032ef425dd17dd4d50509d609ae39772d54f5f30.png';
-import image_eadc3b4261302621767bb1b0e60c4b4621a45237 from '../../../assets/eadc3b4261302621767bb1b0e60c4b4621a45237.png';
-import image_83f5137f099cd066b21809ecaa22e927de7a36b6 from '../../../assets/83f5137f099cd066b21809ecaa22e927de7a36b6.png';
+import image_032ef425dd17dd4d50509d609ae39772d54f5f30 from '../../../assets/032ef425dd17dd4d50509d609ae39772d54f5f30.jpg';
+import image_eadc3b4261302621767bb1b0e60c4b4621a45237 from '../../../assets/eadc3b4261302621767bb1b0e60c4b4621a45237.jpg';
+import image_83f5137f099cd066b21809ecaa22e927de7a36b6 from '../../../assets/83f5137f099cd066b21809ecaa22e927de7a36b6.jpg';
 import { motion } from 'motion/react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import Footer from './Footer';

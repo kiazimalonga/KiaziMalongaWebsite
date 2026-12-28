@@ -1,12 +1,12 @@
-import image_8d55842bbbd80c929b150795c96e9deb16b3260b from '../../../assets/8d55842bbbd80c929b150795c96e9deb16b3260b.png';
-import image_48e0566c2e2006c2b1e164847581a02bff2b56c7 from '../../../assets/48e0566c2e2006c2b1e164847581a02bff2b56c7.png';
-import image_a45cb623a9c4c875b03ee3b21458b4f4106d10c4 from '../../../assets/a45cb623a9c4c875b03ee3b21458b4f4106d10c4.png';
+import image_8d55842bbbd80c929b150795c96e9deb16b3260b from '../../../assets/8d55842bbbd80c929b150795c96e9deb16b3260b.jpg';
+import image_48e0566c2e2006c2b1e164847581a02bff2b56c7 from '../../../assets/48e0566c2e2006c2b1e164847581a02bff2b56c7.jpg';
+import image_a45cb623a9c4c875b03ee3b21458b4f4106d10c4 from '../../../assets/a45cb623a9c4c875b03ee3b21458b4f4106d10c4.jpg';
 import { motion } from 'motion/react';
 import { Clock, MapPin } from 'lucide-react';
 import { Button } from './ui/button';
 import Footer from './Footer';
-import danceClassImage from '../../../assets/8b8222dd18701cd127479acf263a76afa934706b.png';
-import drumTeachingImage from '../../../assets/4a8617c958c5a5071a855cab540743bcc3503bab.png';
+import danceClassImage from '../../../assets/8b8222dd18701cd127479acf263a76afa934706b.jpg';
+import drumTeachingImage from '../../../assets/4a8617c958c5a5071a855cab540743bcc3503bab.jpg';
 import { useLanguage } from '../contexts/LanguageContext';
 
 export default function DrumClasses() {

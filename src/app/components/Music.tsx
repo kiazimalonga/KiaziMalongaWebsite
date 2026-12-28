@@ -1,15 +1,15 @@
-import image_dfcf8cdcd171b52f6ab8301140b7c8ecb363f14f from '../../../assets/dfcf8cdcd171b52f6ab8301140b7c8ecb363f14f.png';
-import kongoLemaCover from '../../../assets/kongolema.png';
-import mbanzaKongoCover from '../../imports/Mbanza-Kongo.JPG';
-import viensAuDosCover from '../../imports/5F60F3E9-0D1D-4C7D-BF4B-90EA0A01B16C-1.PNG';
+import image_dfcf8cdcd171b52f6ab8301140b7c8ecb363f14f from '../../../assets/dfcf8cdcd171b52f6ab8301140b7c8ecb363f14f.jpg';
+import kongoLemaCover from '../../../assets/kongolema.jpg';
+import mbanzaKongoCover from '../../imports/Mbanza-Kongo.jpg';
+import viensAuDosCover from '../../imports/5F60F3E9-0D1D-4C7D-BF4B-90EA0A01B16C-1.jpg';
 import { motion } from 'motion/react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Button } from './ui/button';
 import { Play, ExternalLink } from 'lucide-react';
 import Footer from './Footer';
-import bilokoYaMbokaCover from '../../../assets/b8a8281a39b0e4d621e5e72e8cbc4ac01034ca95.png';
-import zuDiaNgomaCover from '../../../assets/55af77d3fc1903fa90aac3d6dda9e5dcdc37ce02.png';
-import temboKiaNgomaCover from '../../../assets/a79df9484852fbd56022cceb1bd95587fd1c9984.png';
+import bilokoYaMbokaCover from '../../../assets/b8a8281a39b0e4d621e5e72e8cbc4ac01034ca95.jpg';
+import zuDiaNgomaCover from '../../../assets/55af77d3fc1903fa90aac3d6dda9e5dcdc37ce02.jpg';
+import temboKiaNgomaCover from '../../../assets/a79df9484852fbd56022cceb1bd95587fd1c9984.jpg';
 import YouTubeTape from './YouTubeTape';
 import { useLanguage } from '../contexts/LanguageContext';
 

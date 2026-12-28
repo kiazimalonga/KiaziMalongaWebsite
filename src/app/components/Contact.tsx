@@ -1,6 +1,6 @@
-import image_5f3cef95d29e2a40cc3f124885bef9c7bbe80d29 from '../../../assets/5f3cef95d29e2a40cc3f124885bef9c7bbe80d29.png';
-import image_7ebef2a405aee2a38c12019e7f295b07ff3f8da8 from '../../../assets/7ebef2a405aee2a38c12019e7f295b07ff3f8da8.png';
-import image_c62b4abf2097535a4ff2c5bd8b73c615b0c2cb10 from '../../../assets/c62b4abf2097535a4ff2c5bd8b73c615b0c2cb10.png';
+import image_5f3cef95d29e2a40cc3f124885bef9c7bbe80d29 from '../../../assets/5f3cef95d29e2a40cc3f124885bef9c7bbe80d29.jpg';
+import image_7ebef2a405aee2a38c12019e7f295b07ff3f8da8 from '../../../assets/7ebef2a405aee2a38c12019e7f295b07ff3f8da8.jpg';
+import image_c62b4abf2097535a4ff2c5bd8b73c615b0c2cb10 from '../../../assets/c62b4abf2097535a4ff2c5bd8b73c615b0c2cb10.jpg';
 import { motion } from 'motion/react';
 import { Button } from './ui/button';
 import { ImageWithFallback } from './figma/ImageWithFallback';
